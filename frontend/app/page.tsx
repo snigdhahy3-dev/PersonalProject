@@ -8,23 +8,18 @@ export default function Home() {
   const [answer, setAnswer] = useState("");
 
   async function handleStart() {
-    // fake question for testing
-    setQuestion("Why did you choose this database for your project?");
-
-    // real version: uncomment when the backend endpoint is ready
-    // const res = await fetch("http://localhost:5000/question", {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify({ repo_url: repoUrl }),
-    // });
-    // const data = await res.json();
-    // setQuestion(data.question);
+    const res = await fetch("http://localhost:5001/api/github/interview", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ repoUrl: repoUrl }),
+    });
+    const data = await res.json();
+    setQuestion(data.question);
   }
 
   async function handleSubmit() {
     // for testing
     console.log("Answer:", answer);
-
     // later: send the answer to the /answer endpoint
   }
 
@@ -71,4 +66,4 @@ export default function Home() {
       </div>
     </main>
   );
-} 
+}
